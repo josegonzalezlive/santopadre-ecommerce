@@ -352,9 +352,8 @@ function setupProfileButton() {
   const actionsContainer = document.querySelector("header .actions");
   if (!actionsContainer) return;
 
-  // Insertar botón de perfil antes del gatillo del carrito
+  // Punto de inserción: antes del gatillo del carrito si aún existe
   const cartTrigger = actionsContainer.querySelector(".cart-trigger");
-  if (!cartTrigger) return;
   
   // Evitar doble inicialización si ya existe
   if (document.getElementById("profile-trigger-btn")) return;
@@ -387,9 +386,14 @@ function setupProfileButton() {
   `;
   profileBtn.addEventListener("click", toggleProfilePanel);
 
-  // Inyectar en orden: Wishlist y luego Perfil, antes del Carrito
-  actionsContainer.insertBefore(wishlistBtn, cartTrigger);
-  actionsContainer.insertBefore(profileBtn, cartTrigger);
+  // Inyectar en orden: Wishlist y luego Perfil
+  if (cartTrigger) {
+    actionsContainer.insertBefore(wishlistBtn, cartTrigger);
+    actionsContainer.insertBefore(profileBtn, cartTrigger);
+  } else {
+    actionsContainer.appendChild(wishlistBtn);
+    actionsContainer.appendChild(profileBtn);
+  }
 }
 
 // Abrir/Cerrar panel de perfil (Redirige según el estado de sesión)
@@ -577,7 +581,6 @@ window.updateWishlistUI = function() {
           <h4>${item.name}</h4>
           <div class="item-price">${priceText}</div>
           <div class="wishlist-item-actions">
-            <button class="wishlist-add-btn" onclick="window.toggleWishlistPanel(); window.handleAddToCart('${item.id}', '${catId}')">Agregar +</button>
             <button class="wishlist-remove-btn" aria-label="Quitar de favoritos" onclick="window.toggleWishlistItem('${item.id}')">${removeIconSvg}</button>
           </div>
         </div>

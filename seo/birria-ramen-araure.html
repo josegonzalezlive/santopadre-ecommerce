@@ -2275,14 +2275,6 @@
       <img src="../assets/logo.webp" alt="SantoPadre® Logo" style="height: 77px; width: auto; transition: height 0.3s ease;">
     </div>
     <div class="actions">
-      <button class="icon-btn cart-trigger" onclick="toggleCart()" aria-label="Ver carrito de compras">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-          <path d="M3 6h18" />
-          <path d="M16 10a4 4 0 0 1-8 0" />
-        </svg>
-        <span class="bag-count" id="header-cart-count">0</span>
-      </button>
     </div>
   </header>
 
@@ -2379,46 +2371,6 @@
     </div>
   </nav>
 
-  <aside class="cart-panel" id="cart-panel">
-    <div class="cart-header">
-      <h2>Carrito</h2>
-      <button class="close-cart" id="close-cart">✕</button>
-    </div>
-
-    <div class="cart-rewards" id="cart-rewards">
-      <!-- Injected by JS -->
-    </div>
-
-    <div class="cart-items" id="cart-items">
-      <!-- Injected by JS -->
-    </div>
-
-    <div class="cart-extras">
-
-      <div class="vip-toggle">
-        <div class="vip-info">
-          <span class="vip-title">Suscripción VIP</span>
-          <span class="vip-desc">Ahorra un 10% en cada pedido y recibe un regalo hoy.</span>
-        </div>
-        <input type="checkbox" id="vip-check">
-      </div>
-
-      <div class="upsell-section">
-        <span class="upsell-title">Completa tu pedido</span>
-        <div class="upsell-grid" id="upsell-grid">
-          <!-- Injected by JS -->
-        </div>
-      </div>
-    </div>
-
-    <div class="cart-footer">
-      <div class="total-row grand-total">
-        <span>Total BCV</span>
-        <span id="cart-total">$0.00</span>
-      </div>
-      <button class="checkout-btn" id="checkout-btn">Finalizar Compra</button>
-    </div>
-  </aside>
 
   <div class="modal" id="variant-modal">
     <!-- Modal content injected -->
@@ -2743,7 +2695,7 @@
   </footer>
 
   <script src="../js/catalog.js?v=1.35"></script>
-  <script src="../js/app.js?v=1.35"></script>
+  <script src="../js/app.js?v=1.36"></script>
   <script>
 
     // Header Scroll Effect

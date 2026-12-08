@@ -96,15 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
   DynamicSEOManager.init();
 
 
-  const urlParams = new URLSearchParams(window.location.search);
-
-  if (urlParams.get('cart') === 'open') {
-    // Retrasar levemente para asegurar que todo haya cargado
-    setTimeout(() => {
-      document.getElementById('cart-panel').classList.add('active');
-      document.getElementById('backdrop').classList.add('active');
-    }, 100);
-  }
 });
 
 function initReveal() {
@@ -326,7 +317,6 @@ window.refreshWishlistSavesBadges = function() {
 };
 
 function renderProductCard(item, catId = '') {
-  const btnText = 'Agregar +';
   const badgeHtml = item.badges && item.badges.length > 0 
     ? `<div class="badge"><div class="marquee-inner">
         <span class="filled">${item.badges[0]}</span>
@@ -343,7 +333,6 @@ function renderProductCard(item, catId = '') {
     <img src="${item.image || 'assets/menu/flauta-cochinita.avif'}" alt="${seoAltText}" loading="lazy" decoding="async" style="display:none;">
   </div>`;
 
-  const clickAction = `onclick="handleAddToCart('${item.id}', '${catId}')" style="cursor:pointer"`;
   const isRegalo = catId === 'regalos';
 
   const wishlistBtnHtml = !isRegalo ? `
@@ -425,21 +414,20 @@ function renderProductCard(item, catId = '') {
 
   return `
     <div class="product-card reveal" id="product-${item.id}">
-      <div class="media-container" ${!isRegalo ? clickAction : ''}>
+      <div class="media-container">
         ${mediaHtml}
         ${wishlistBtnHtml}
         ${wishlistSavesBadgeHtml}
       </div>
       <div class="product-info">
-        <h3 ${clickAction}>${item.name}${spicyHtml}</h3>
+        <h3>${item.name}${spicyHtml}</h3>
         ${item.tags ? `<div class="product-tags">${item.tags.map(tag => `<span>${tag}</span>`).join('')}</div>` : ''}
-        <p class="desc" ${clickAction}>${item.description || ''}</p>
+        <p class="desc">${item.description || ''}</p>
         ${chefNoteHtml}
         ${item.allergens ? `<p class="allergens"><span>Alergenos:</span> ${item.allergens}</p>` : ''}
       </div>
       <div class="footer">
         <div class="price">${priceHtml}</div>
-        <button class="add-btn" onclick="handleAddToCart('${item.id}', '${catId}')">${btnText}</button>
       </div>
     </div>
   `;
@@ -1296,9 +1284,9 @@ function addToCart(item) {
     }
   } catch (e) { console.warn("Tracking block error:", e); }
 
-  // Open cart automatically when an item is added
-  document.getElementById('cart-panel').classList.add('active');
-  document.getElementById('overlay').classList.add('active');
+  // Open cart automatically when an item is added (si el carrito existe)
+  document.getElementById('cart-panel')?.classList.add('active');
+  document.getElementById('overlay')?.classList.add('active');
 }
 
 function removeFromCart(uniqueId) {
@@ -1325,6 +1313,9 @@ function updateCartUI() {
   const headerCount = document.getElementById('header-cart-count');
   const rewardsContainer = document.getElementById('cart-rewards');
   const upsellContainer = document.getElementById('upsell-grid');
+
+  // El carrito ya no forma parte de la interfaz: nada que pintar.
+  if (!itemsContainer) return;
 
   let subtotal = 0;
   let count = 0;
@@ -1478,13 +1469,15 @@ function deleteFromCart(uniqueId) {
 
 function toggleCart() {
   document.getElementById('wishlist-panel')?.classList.remove('active');
-  document.getElementById('cart-panel').classList.toggle('active');
-  document.getElementById('overlay').classList.toggle('active');
+  const cartPanel = document.getElementById('cart-panel');
+  if (!cartPanel) return;
+  cartPanel.classList.toggle('active');
+  document.getElementById('overlay')?.classList.toggle('active');
 }
 
 
 function closeAll() {
-  document.getElementById('cart-panel').classList.remove('active');
+  document.getElementById('cart-panel')?.classList.remove('active');
   document.getElementById('wishlist-panel')?.classList.remove('active');
   document.getElementById('variant-modal').classList.remove('open');
   document.getElementById('mobile-menu').classList.remove('active');
